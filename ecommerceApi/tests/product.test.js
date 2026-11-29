@@ -369,4 +369,13 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
     expect(response.body.field).toBe("page");
     expect(response.body.message).toBe("page must be a positive integer");
   });
+
+  it("should return 400 when limit exceeds maximum allowed value", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?limit=101",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("limit");
+  });
 });
