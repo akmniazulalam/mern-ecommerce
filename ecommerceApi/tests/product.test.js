@@ -377,6 +377,6 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
 
     expect(response.status).toBe(400);
     expect(response.body.field).toBe("limit");
-    expect(response.body.message).toBe("limit must be a positive integer between 1 and 100");
+    expect(response.body.message).toBe("limit cannot be greater than 100");
   });
 });
