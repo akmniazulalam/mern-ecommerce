@@ -379,4 +379,16 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
     expect(response.body.field).toBe("limit");
     expect(response.body.message).toBe("limit cannot be greater than 100");
   });
+
+  it("should return 400 when minPrice is greater than maxPrice", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=2000&maxPrice=1000",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("maxPrice");
+    expect(response.body.message).toBe(
+      "maxPrice must be greater than or equal to minPrice",
+    );
+  });
 });
