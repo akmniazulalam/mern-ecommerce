@@ -409,4 +409,13 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
     expect(response.status).toBe(400);
     expect(response.body.field).toBe("maxPrice");
   });
+
+  it("should return 400 when minPrice is not a valid number", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=abc",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("minPrice");
+  });
 });
