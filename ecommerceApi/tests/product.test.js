@@ -427,4 +427,14 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
     expect(response.status).toBe(400);
     expect(response.body.field).toBe("maxPrice");
   });
+
+  it("should accept a valid price range", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=1000&maxPrice=5000",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.meta.filters.minPrice).toBe(1000);
+    expect(response.body.meta.filters.maxPrice).toBe(5000);
+  });
 });
