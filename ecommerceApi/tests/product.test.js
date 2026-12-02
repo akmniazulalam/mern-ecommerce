@@ -438,3 +438,47 @@ describe("GET /api/v1/product/getproduct - Second Page Pagination", () => {
     expect(response.body.meta.filters.maxPrice).toBe(5000);
   });
 });
+
+describe("GET /api/v1/product/getproduct - Price Filtering", () => {
+  let testProducts = [];
+
+  beforeEach(async () => {
+    testProducts = await Product.create([
+      {
+        name: `Price Test A ${Date.now()}`,
+        description: "Low price product",
+        variants: [{ price: 1000, stock: 10 }],
+      },
+      {
+        name: `Price Test B ${Date.now()}`,
+        description: "Middle price product",
+        variants: [{ price: 3000, stock: 10 }],
+      },
+      {
+        name: `Price Test C ${Date.now()}`,
+        description: "High price product",
+        variants: [{ price: 6000, stock: 10 }],
+      },
+    ]);
+  });
+
+  afterEach(async () => {
+    await Product.deleteMany({
+      _id: { $in: testProducts.map((product) => product._id) },
+    });
+  });
+
+  it("should return only products within the given price range", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=2000&maxPrice=5000",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(1);
+
+    expect(response.body.data[0].name).toBe(testProducts[1].name);
+    expect(response.body.data[0].variants[0].price).toBe(3000);
+
+    expect(response.body.meta.total).toBe(1);
+  });
+});
