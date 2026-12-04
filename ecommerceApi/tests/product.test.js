@@ -496,4 +496,19 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     expect(prices).toEqual(expect.arrayContaining([3000, 6000]));
   });
+
+  it("should return products with price less than or equal to maxPrice", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?maxPrice=4000",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(2);
+
+    const prices = response.body.data.map(
+      (product) => product.variants[0].price,
+    );
+
+    expect(prices).toEqual(expect.arrayContaining([1000, 3000]));
+  });
 });
