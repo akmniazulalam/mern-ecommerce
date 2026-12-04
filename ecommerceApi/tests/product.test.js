@@ -511,4 +511,28 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     expect(prices).toEqual(expect.arrayContaining([1000, 3000]));
   });
+
+  it("should return a product when at least one variant matches the price range", async () => {
+    const multiVariantProduct = await Product.create({
+      name: `Multi Variant Price Test ${Date.now()}`,
+      description: "Product with multiple variants",
+      variants: [
+        { price: 1000, stock: 10 },
+        { price: 3000, stock: 10 },
+        { price: 6000, stock: 10 },
+      ],
+    });
+
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=2000&maxPrice=4000",
+    );
+
+    expect(response.status).toBe(200);
+
+    const matchingProduct = response.body.data.find(
+      (product) => product._id === multiVariantProduct._id.toString(),
+    );
+
+    expect(matchingProduct).toBeDefined();
+  });
 });
