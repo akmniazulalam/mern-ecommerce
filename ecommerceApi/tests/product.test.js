@@ -534,5 +534,7 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     );
 
     expect(matchingProduct).toBeDefined();
+
+    await Product.deleteOne({ _id: multiVariantProduct._id });
   });
 });
