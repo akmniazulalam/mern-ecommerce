@@ -537,4 +537,32 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     await Product.deleteOne({ _id: multiVariantProduct._id });
   });
+
+  it("should return a product when at least one variant matches minPrice", async () => {
+    const multiVariantProduct = await Product.create({
+      name: `Multi Variant Min Price ${Date.now()}`,
+      description: "Product with multiple variants",
+      variants: [
+        { price: 1000, stock: 10 },
+        { price: 3000, stock: 10 },
+        { price: 6000, stock: 10 },
+      ],
+    });
+
+    try {
+      const response = await request(app).get(
+        "/api/v1/product/getproduct?minPrice=2000",
+      );
+
+      expect(response.status).toBe(200);
+
+      const matchingProduct = response.body.data.find(
+        (product) => product._id === multiVariantProduct._id.toString(),
+      );
+
+      expect(matchingProduct).toBeDefined();
+    } finally {
+      await Product.deleteOne({ _id: multiVariantProduct._id });
+    }
+  });
 });
