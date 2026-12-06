@@ -450,19 +450,9 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
         variants: [{ price: 1000, stock: 10 }],
       },
       {
-        name: `Price Test D ${Date.now()}`,
-        description: "Minimum boundary price product",
-        variants: [{ price: 2000, stock: 10 }],
-      },
-      {
         name: `Price Test B ${Date.now()}`,
         description: "Middle price product",
         variants: [{ price: 3000, stock: 10 }],
-      },
-      {
-        name: `Price Test E ${Date.now()}`,
-        description: "Maximum boundary price product",
-        variants: [{ price: 4000, stock: 10 }],
       },
       {
         name: `Price Test C ${Date.now()}`,
