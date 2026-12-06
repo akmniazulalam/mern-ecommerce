@@ -605,17 +605,36 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
   });
 
   it("should include products whose prices match the price range boundaries", async () => {
-    const response = await request(app).get(
-      "/api/v1/product/getproduct?minPrice=2000&maxPrice=4000",
-    );
+    const boundaryProducts = await Product.create([
+      {
+        name: `Boundary Min ${Date.now()}`,
+        description: "Minimum boundary product",
+        variants: [{ price: 2000, stock: 10 }],
+      },
+      {
+        name: `Boundary Max ${Date.now()}`,
+        description: "Maximum boundary product",
+        variants: [{ price: 4000, stock: 10 }],
+      },
+    ]);
 
-    expect(response.status).toBe(200);
-    expect(response.body.data).toHaveLength(2);
+    try {
+      const response = await request(app).get(
+        "/api/v1/product/getproduct?minPrice=2000&maxPrice=4000",
+      );
 
-    const prices = response.body.data.map(
-      (product) => product.variants[0].price,
-    );
+      expect(response.status).toBe(200);
+      expect(response.body.data).toHaveLength(3);
 
-    expect(prices).toEqual(expect.arrayContaining([2000, 4000]));
+      const prices = response.body.data.map(
+        (product) => product.variants[0].price,
+      );
+
+      expect(prices).toEqual(expect.arrayContaining([2000, 3000, 4000]));
+    } finally {
+      await Product.deleteMany({
+        _id: { $in: boundaryProducts.map((product) => product._id) },
+      });
+    }
   });
 });
