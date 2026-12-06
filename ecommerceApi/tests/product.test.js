@@ -593,4 +593,14 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       await Product.deleteOne({ _id: multiVariantProduct._id });
     }
   });
+
+  it("should return empty data when no products match the price range", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=7000&maxPrice=9000",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(0);
+    expect(response.body.meta.total).toBe(0);
+  });
 });
