@@ -603,4 +603,19 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.data).toHaveLength(0);
     expect(response.body.meta.total).toBe(0);
   });
+
+  it("should include products whose prices match the price range boundaries", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=2000&maxPrice=4000",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.data).toHaveLength(2);
+
+    const prices = response.body.data.map(
+      (product) => product.variants[0].price,
+    );
+
+    expect(prices).toEqual(expect.arrayContaining([2000, 4000]));
+  });
 });
