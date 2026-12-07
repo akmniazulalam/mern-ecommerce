@@ -637,4 +637,17 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       });
     }
   });
+
+  it("should return 400 when minPrice is greater than maxPrice", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minPrice=5000&maxPrice=2000",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.success).toBe(false);
+    expect(response.body.field).toBe("maxPrice");
+    expect(response.body.message).toBe(
+      "maxPrice must be greater than or equal to minPrice",
+    );
+  });
 });
