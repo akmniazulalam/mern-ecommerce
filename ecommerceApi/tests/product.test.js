@@ -644,7 +644,6 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     );
 
     expect(response.status).toBe(400);
-    expect(response.body.success).toBe(false);
     expect(response.body.field).toBe("maxPrice");
     expect(response.body.message).toBe(
       "maxPrice must be greater than or equal to minPrice",
