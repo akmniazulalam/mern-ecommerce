@@ -681,6 +681,8 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     expect(response.status).toBe(400);
     expect(response.body.field).toBe("minPrice");
-    expect(response.body.message).toBe("minPrice must be a valid number");
+    expect(response.body.message).toBe(
+      "minPrice must be a non-negative number",
+    );
   });
 });
