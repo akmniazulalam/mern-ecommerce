@@ -709,4 +709,16 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "maxSalePrice must be greater than or equal to minSalePrice",
     );
   });
+
+  it("should return 400 when minSalePrice is negative", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minSalePrice=-100",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("minSalePrice");
+    expect(response.body.message).toBe(
+      "minSalePrice must be a non-negative number",
+    );
+  });
 });
