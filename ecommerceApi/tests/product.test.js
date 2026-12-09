@@ -685,4 +685,16 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "minPrice must be a non-negative number",
     );
   });
+
+  it("should return 400 when maxPrice is not a valid number", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?maxPrice=abc",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("maxPrice");
+    expect(response.body.message).toBe(
+      "maxPrice must be a non-negative number",
+    );
+  });
 });
