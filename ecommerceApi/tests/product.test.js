@@ -809,4 +809,16 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.field).toBe("maxSaleEndDate");
     expect(response.body.message).toBe("maxSaleEndDate must be a valid date");
   });
+
+  it("should return 400 when minSaleEndDate is greater than maxSaleEndDate", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minSaleEndDate=2026-12-20&maxSaleEndDate=2026-12-10",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("maxSaleEndDate");
+    expect(response.body.message).toBe(
+      "maxSaleEndDate must be greater than or equal to minSaleEndDate",
+    );
+  });
 });
