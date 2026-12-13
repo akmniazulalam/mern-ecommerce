@@ -789,4 +789,14 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "maxSaleStartDate must be greater than or equal to minSaleStartDate",
     );
   });
+
+  it("should return 400 when minSaleEndDate is invalid", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?minSaleEndDate=invalid-date",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("minSaleEndDate");
+    expect(response.body.message).toBe("minSaleEndDate must be a valid date");
+  });
 });
