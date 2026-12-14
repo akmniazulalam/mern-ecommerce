@@ -821,4 +821,14 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "maxSaleEndDate must be greater than or equal to minSaleEndDate",
     );
   });
+
+  it("should return 400 when sort option is unsupported", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?sort=invalid-sort",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("sort");
+    expect(response.body.message).toBe("Unsupported product sort option");
+  });
 });
