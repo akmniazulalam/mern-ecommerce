@@ -840,4 +840,18 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.status).toBe(400);
     expect(response.body.field).toBe("stock");
   });
+
+  it("should return 400 when search query exceeds 100 characters", async () => {
+    const longSearch = "a".repeat(101);
+
+    const response = await request(app).get(
+      `/api/v1/product/getproduct?search=${longSearch}`,
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("search");
+    expect(response.body.message).toBe(
+      "search cannot be longer than 100 characters",
+    );
+  });
 });
