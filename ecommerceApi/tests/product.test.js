@@ -854,4 +854,18 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "search cannot be longer than 100 characters",
     );
   });
+
+  it("should return 400 when category query exceeds 100 characters", async () => {
+    const longCategory = "a".repeat(101);
+
+    const response = await request(app).get(
+      `/api/v1/product/getproduct?category=${longCategory}`,
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("category");
+    expect(response.body.message).toBe(
+      "category cannot be longer than 100 characters",
+    );
+  });
 });
