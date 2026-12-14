@@ -831,4 +831,13 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.field).toBe("sort");
     expect(response.body.message).toBe("Unsupported product sort option");
   });
+
+  it("should return 400 when stock filter is invalid", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?stock=invalid",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("stock");
+  });
 });
