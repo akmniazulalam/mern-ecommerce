@@ -878,4 +878,19 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.field).toBe("offer");
     expect(response.body.message).toBe("offer must be true");
   });
+
+  it("should return products matching the search query", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?search=Price%20Test%20A",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+
+    expect(
+      response.body.data.some((product) =>
+        product.name.includes("Price Test A"),
+      ),
+    ).toBe(true);
+  });
 });
