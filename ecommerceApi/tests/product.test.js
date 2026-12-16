@@ -868,4 +868,14 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       "category cannot be longer than 100 characters",
     );
   });
+
+  it("should return 400 when offer filter is invalid", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?offer=false",
+    );
+
+    expect(response.status).toBe(400);
+    expect(response.body.field).toBe("offer");
+    expect(response.body.message).toBe("offer must be true");
+  });
 });
