@@ -904,4 +904,19 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.data).toEqual([]);
     expect(response.body.meta.total).toBe(0);
   });
+
+  it("should return only products with offers when offer filter is true", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?offer=true",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+
+    expect(
+      response.body.data.every((product) =>
+        product.variants.some((variant) => variant.salePrice !== null),
+      ),
+    ).toBe(true);
+  });
 });
