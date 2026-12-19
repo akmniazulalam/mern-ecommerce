@@ -949,21 +949,19 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
   });
 
   it("should return products matching the badge filter", async () => {
-  const response = await request(app).get(
-    "/api/v1/product/getproduct?badge=best-seller",
-  );
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?badge=best-seller",
+    );
 
-  expect(response.status).toBe(200);
-  expect(response.body.message).toBe("Success");
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
 
-  expect(response.body.data.length).toBeGreaterThan(0);
+    expect(response.body.data.length).toBeGreaterThan(0);
 
-  expect(
-    response.body.data.every((product) =>
-      product.variants.some(
-        (variant) => variant.badge === "Best Seller",
+    expect(
+      response.body.data.every((product) =>
+        product.variants.some((variant) => variant.badge === "Best Seller"),
       ),
-    ),
-  ).toBe(true);
-});
+    ).toBe(true);
+  });
 });
