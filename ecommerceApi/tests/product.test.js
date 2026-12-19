@@ -964,4 +964,15 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       ),
     ).toBe(true);
   });
+
+  it("should return an empty array when no products match the badge filter", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?badge=popular",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data).toEqual([]);
+    expect(response.body.meta.total).toBe(0);
+  });
 });
