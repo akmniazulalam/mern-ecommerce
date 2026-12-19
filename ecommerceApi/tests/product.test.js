@@ -448,7 +448,7 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
         name: `Price Test A ${Date.now()}`,
         description: "Low price product",
         category: "Electronics",
-        variants: [{ price: 1000, stock: 10 }],
+        variants: [{ price: 1000, stock: 10, badge: "Best Seller" }],
       },
       {
         name: `Price Test B ${Date.now()}`,
