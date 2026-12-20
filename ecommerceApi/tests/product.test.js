@@ -991,4 +991,20 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       ),
     ).toBe(true);
   });
+
+  it("should return only products that are out of stock", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?stock=out-of-stock",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(0);
+
+    expect(
+      response.body.data.every((product) =>
+        product.variants.some((variant) => variant.stock <= 0),
+      ),
+    ).toBe(true);
+  });
 });
