@@ -975,4 +975,20 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
     expect(response.body.data).toEqual([]);
     expect(response.body.meta.total).toBe(0);
   });
+
+  it("should return only products that are in stock", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?stock=in-stock",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(0);
+
+    expect(
+      response.body.data.every((product) =>
+        product.variants.some((variant) => variant.stock > 0),
+      ),
+    ).toBe(true);
+  });
 });
