@@ -1023,4 +1023,20 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       ),
     ).toBe(true);
   });
+
+  it("should return products sorted by latest first", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?sort=latest",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(1);
+
+    const dates = response.body.data.map((product) =>
+      new Date(product.createdAt).getTime(),
+    );
+
+    expect(dates).toEqual([...dates].sort((a, b) => b - a));
+  });
 });
