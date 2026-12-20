@@ -1007,4 +1007,20 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
       ),
     ).toBe(true);
   });
+
+  it("should return products with stock greater than or equal to the given quantity", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?stock=5",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(0);
+
+    expect(
+      response.body.data.every((product) =>
+        product.variants.some((variant) => variant.stock >= 5),
+      ),
+    ).toBe(true);
+  });
 });
