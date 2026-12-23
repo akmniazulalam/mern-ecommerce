@@ -1055,4 +1055,20 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     expect(dates).toEqual([...dates].sort((a, b) => a - b));
   });
+
+  it("should return products sorted by price low to high", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?sort=price-low-to-high",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(1);
+
+    const prices = response.body.data.map((product) =>
+      Math.min(...product.variants.map((variant) => variant.price)),
+    );
+
+    expect(prices).toEqual([...prices].sort((a, b) => a - b));
+  });
 });
