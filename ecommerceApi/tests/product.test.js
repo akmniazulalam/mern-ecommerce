@@ -1058,7 +1058,7 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
   it("should return products sorted by price low to high", async () => {
     const response = await request(app).get(
-      "/api/v1/product/getproduct?sort=price-low-to-high",
+      "/api/v1/product/getproduct?sort=price-asc",
     );
 
     expect(response.status).toBe(200);
