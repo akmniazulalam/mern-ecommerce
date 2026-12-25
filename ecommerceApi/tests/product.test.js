@@ -1087,4 +1087,18 @@ describe("GET /api/v1/product/getproduct - Price Filtering", () => {
 
     expect(prices).toEqual([...prices].sort((a, b) => b - a));
   });
+
+  it("should return products sorted by name A to Z", async () => {
+    const response = await request(app).get(
+      "/api/v1/product/getproduct?sort=name-asc",
+    );
+
+    expect(response.status).toBe(200);
+    expect(response.body.message).toBe("Success");
+    expect(response.body.data.length).toBeGreaterThan(1);
+
+    const names = response.body.data.map((product) => product.name);
+
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, "en")));
+  });
 });
